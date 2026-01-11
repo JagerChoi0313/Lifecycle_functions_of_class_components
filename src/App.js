@@ -1,25 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+//类组件的生命周期函数
+//概念：组件从创建到销毁的各个阶段自动执行的函数就是生命周期函数
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+//1.componentDidMount:组件挂载完毕后自动执行--异步数据获取
+//2.componentWillUnmount:组件卸载时自动执行--清理副作用
+
+//Class API生命周期
+
+import {Component,useState} from 'react'
+
+class Son extends Component{
+//声明周期函数
+//组件渲染完毕执行一次 发送网络请求
+componentDidMount(){
+
+console.log('组件渲染完毕了，请求发送起来')
+//开启定时器
+this.timer=setInterval(()=>{
+  console.log('定时器运行中')
+},1000)
 }
 
-export default App;
+//组件渲染的时候自动执行 副作用清理的工作 清除定时器 清除事件绑定
+componentWillUnmount(){
+
+console.log('组件son被卸载了')
+
+//清除定时器
+clearInterval(this.timer)
+}
+
+render(){
+  return <div>I am Son</div>
+}
+}
+
+function App(){
+  const[show,setShow]=useState(true)
+  return(
+    <>
+    {show&&<Son/>}
+    <button onClick={()=>setShow(false)}>unmount</button>
+    </>
+  )
+}
